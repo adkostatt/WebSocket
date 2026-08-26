@@ -12,11 +12,10 @@ inline char *GenerateClientHandshake(char *buffer, const int size,
   generator.GenerateRequest(
       {uri, uriSize, Http::MethodType::Get, Http::HttpVersion::v1});
   generator.GenerateHeader({"Host", host, 4, hostSize});
-  generator.GenerateHeader({"Upgrade", "websocket", 7, 9});
-  generator.GenerateHeader({"Connection", "Upgrade", 10, 7});
-  generator.GenerateHeader(
-      {"Sec-WebSocket-Key", "AQIDBAUGBwgJCgsMDQ4PEC==", 17, 24});
-  generator.GenerateHeader({"Sec-WebSocket-Version", "13", 21, 2});
+  generator.GenerateHeader({"Upgrade", "websocket"});
+  generator.GenerateHeader({"Connection", "Upgrade"});
+  generator.GenerateHeader({"Sec-WebSocket-Key", "AQIDBAUGBwgJCgsMDQ4PEC=="});
+  generator.GenerateHeader({"Sec-WebSocket-Version", "13"});
   return generator.Finalise();
 }
 // buffer must be at least 14 bytes long
@@ -60,12 +59,13 @@ inline char *GenerateServerHandshake(char *buffer, const uint64_t size) {
   Http::Generator generator(buffer, size);
   generator.GenerateResponse(
       {Http::StatusCode::SwitchingProtocols, Http::HttpVersion::v1});
-  generator.GenerateHeader({"Upgrade", "websocket", 7, 9});
-  generator.GenerateHeader({"Connection", "Upgrade", 10, 7});
-  generator.GenerateHeader({"Sec-WebSocket-Version", "13", 21, 2});
+  generator.GenerateHeader({"Upgrade", "websocket"});
+  generator.GenerateHeader({"Connection", "Upgrade"});
+  generator.GenerateHeader({"Sec-WebSocket-Version", "13"});
   generator.GenerateHeader(
-      {"Sec-WebSocket-Accept", "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=", 20,
-       28}); // TODO: Later check is other clients ignore this
+      {"Sec-WebSocket-Accept",
+       "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="}); // TODO: Later check are other clients
+                                         // ignore this
   return generator.Finalise();
 }
 // buffer must be at least 10 bytes long
